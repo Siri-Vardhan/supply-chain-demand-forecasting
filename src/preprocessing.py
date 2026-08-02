@@ -18,3 +18,24 @@ def load_data():
     submission = pd.read_csv(RAW_DATA / "sample_submission.csv")
 
     return calendar, sales, prices, submission
+def transform_sales_to_long(sales):
+    """
+    Convert the sales table from wide format to long format.
+    """
+
+    id_columns = [
+        "id",
+        "item_id",
+        "dept_id",
+        "cat_id",
+        "store_id",
+        "state_id",
+    ]
+
+    sales_long = sales.melt(
+        id_vars=id_columns,
+        var_name="d",
+        value_name="sales"
+    )
+
+    return sales_long
